@@ -32,8 +32,8 @@ window.VELO={passo(p,s=.7){p=Math.min(1,Math.max(p0,p));d.offsetWidth;d.style.se
  // finale: la prima volta si aspetta la fine del film, ma un tocco lo salta
  async fine(){const m=film-performance.now();if(m>0)await Promise.race([dopo(m),new Promise(r=>document.getElementById('carica').addEventListener('pointerdown',r,{once:true}))]);this.passo(1,prima?.7:.35);await dopo(prima?800:380)}}})();
 // versione online: chiede la parola, scarica il gioco cifrato, lo apre
-(()=>{const $=i=>document.getElementById(i),K='the-tortl-chiave',c=$('carica'),f=$('porta'),PESO=6916024;let dati=null;const leggi=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
-const scarica=()=>dati||(dati=(async()=>{const r=await fetch('casa.bin?v=50afa5884e');if(!r.ok)throw Error('rete');const q=r.body.getReader(),L=[];let n=0;for(;;){const{done,value}=await q.read();if(done)break;L.push(value);n+=value.length;VELO.passo(.05+.37*Math.min(1,n/PESO))}return new Uint8Array(await new Blob(L).arrayBuffer())})().catch(e=>{dati=null;throw e}));
+(()=>{const $=i=>document.getElementById(i),K='the-tortl-chiave',c=$('carica'),f=$('porta'),PESO=7071955;let dati=null;const leggi=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const scarica=()=>dati||(dati=(async()=>{const r=await fetch('casa.bin?v=0b0fdf2954');if(!r.ok)throw Error('rete');const q=r.body.getReader(),L=[];let n=0;for(;;){const{done,value}=await q.read();if(done)break;L.push(value);n+=value.length;VELO.passo(.05+.37*Math.min(1,n/PESO))}return new Uint8Array(await new Blob(L).arrayBuffer())})().catch(e=>{dati=null;throw e}));
 async function apri(w){const b=await scarica(),k=await crypto.subtle.importKey('raw',new TextEncoder().encode(w),'PBKDF2',false,['deriveKey']),a=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b.slice(0,16),iterations:310000},k,{name:'AES-GCM',length:256},false,['decrypt']);
  let z;try{z=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},a,b.slice(28))}catch(e){return null}
  return JSON.parse(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}
