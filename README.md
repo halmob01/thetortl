@@ -6,7 +6,7 @@ Un gioco per arredare casa, con Grani e Aska, nello stile di un corto animato di
 
 - **Arreda, dipingi, sposta i muri** su due piani, con le misure vere.
 - **Grani e Aska** girano per casa: si accarezzano, mangiano, giocano, ballano.
-- **Mobili trovati da te:** da una foto a un mobile disegnato, tutto nel browser.
+- **Mobili trovati da te:** da un link (IKEA, Sklum, Deghi) o da uno screenshot. Il gioco propone il modello più simile, con le misure e il colore del mobile.
 - **Salvataggi:** la casa si salva sul dispositivo. Dalla nuvoletta si salva una copia da aprire su un altro.
 
 ## Per chi ci lavora
